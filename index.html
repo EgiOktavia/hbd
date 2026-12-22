@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy 21st Birthday — Aesthetic Edition</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --wine: #4a121b;
+        --wine-deep: #29080e;
+        --cream: #fcf7f1;
+        --rose-soft: #f5e6e0;
+        --gold: #cfa163;
+        --gold-light: #f3d7ad;
+        --text-dark: #380e15;
+        --text-muted: #6f5257;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: var(--cream);
+        color: var(--text-dark);
+        overflow-x: hidden;
+        line-height: 1.7;
+      }
+
+      h1, h2, h3, .serif {
+        font-family: "Cormorant Garamond", serif;
+      }
+
+      .handwriting {
+        font-family: "Caveat", cursive;
+      }
+
+      /* Layar Pembuka (untuk memicu audio agar pasti nyala) */
+      .intro-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        background: radial-gradient(circle at center, #5e1824 0%, var(--wine-deep) 100%);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+      }
+
+      .intro-overlay.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 4px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--gold), #e78a8a, var(--gold-light));
+        z-index: 9999;
+      }
+
+      #confetti-canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9998;
+      }
+
+      /* Floating Music Vinyl Player */
+      .music-player {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 9995;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 18px 10px 12px;
+        border-radius: 999px;
+        background: rgba(41, 8, 14, 0.92);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(207, 161, 99, 0.5);
+        color: #fff;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      .vinyl-disc {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--gold) 22%, #1a1a1a 25%, #333 45%, #111 70%);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        border: 2px solid var(--gold-light);
+        color: var(--wine-deep);
+        font-size: 0.85rem;
+        font-weight: bold;
+      }
+
+      .vinyl-disc.spinning {
+        animation: spinVinyl 4s linear infinite;
+      }
+
+      @keyframes spinVinyl {
+        to { transform: rotate(360deg); }
+      }
+
+      .music-info {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .music-info strong {
+        font-size: 0.8rem;
+        color: var(--gold-light);
+      }
+
+      .music-info span {
+        font-size: 0.68rem;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      section {
+        padding: 90px 22px;
+        position: relative;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .bg-wine {
+        background: radial-gradient(circle at top right, #5e1824 0%, var(--wine-deep) 100%);
+        color: #fff;
+      }
+
+      .bg-cream {
+        background-color: var(--cream);
+        background-image: radial-gradient(rgba(207, 161, 99, 0.22) 1.2px, transparent 1.2px);
+        background-size: 24px 24px;
+      }
+
+      .bg-rose {
+        background: linear-gradient(180deg, var(--rose-soft) 0%, var(--cream) 100%);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.75rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* 1. HERO */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .badge-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        border-radius: 999px;
+        background: rgba(207, 161, 99, 0.16);
+        border: 1px solid rgba(207, 161, 99, 0.45);
+        color: var(--gold-light);
+        font-size: 0.8rem;
+        margin-bottom: 18px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 5.5vw, 5rem);
+        line-height: 1.06;
+        margin-bottom: 18px;
+      }
+
+      .hero h1 span {
+        color: var(--gold-light);
+        font-style: italic;
+      }
+
+      .hero p {
+        color: rgba(255, 255, 255, 0.84);
+        font-size: 1.02rem;
+        max-width: 520px;
+        margin-bottom: 30px;
+      }
+
+      .hero-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .btn-gold {
+        padding: 13px 28px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--gold), #ecc894);
+        color: var(--wine-deep);
+        font-weight: 700;
+        font-size: 0.9rem;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.25s ease;
+      }
+
+      .btn-gold:hover {
+        transform: translateY(-3px);
+      }
+
+      .btn-outline {
+        padding: 13px 26px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #fff;
+        font-size: 0.9rem;
+        background: transparent;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .hero-collage {
+        position: relative;
+        display: flex;
+        justify-content: center;
+      }
+
+      .arch-frame {
+        width: 100%;
+        max-width: 390px;
+        aspect-ratio: 4 / 5;
+        border-radius: 200px 200px 28px 28px;
+        overflow: hidden;
+        border: 4px solid var(--gold);
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+        position: relative;
+      }
+
+      .arch-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .floating-mini-polaroid {
+        position: absolute;
+        bottom: -22px;
+        left: -12px;
+        width: 155px;
+        background: #fff;
+        padding: 8px 8px 24px;
+        border-radius: 6px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        transform: rotate(-7deg);
+        color: var(--wine);
+        text-align: center;
+      }
+
+      .floating-mini-polaroid img {
+        width: 100%;
+        height: 135px;
+        object-fit: cover;
+        border-radius: 3px;
+      }
+
+      /* 2. CAKE */
+      .cake-section {
+        text-align: center;
+      }
+
+      .cake-card {
+        max-width: 680px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 28px;
+        padding: 46px 28px;
+        border: 1px solid rgba(74, 18, 27, 0.12);
+        box-shadow: 0 22px 50px rgba(74, 18, 27, 0.08);
+      }
+
+      .cake-visual {
+        position: relative;
+        width: 220px;
+        height: 170px;
+        margin: 24px auto;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .cake-tier-bottom {
+        position: absolute;
+        bottom: 10px;
+        left: 20px;
+        width: 180px;
+        height: 60px;
+        background: linear-gradient(180deg, #7d2230, #4a121b);
+        border-radius: 14px;
+        box-shadow: 0 8px 0 #d9a79c;
+      }
+
+      .cake-tier-top {
+        position: absolute;
+        bottom: 70px;
+        left: 42px;
+        width: 136px;
+        height: 48px;
+        background: linear-gradient(180deg, #f9ebe4, #eed2c6);
+        border-radius: 12px 12px 4px 4px;
+        border-bottom: 5px solid var(--gold);
+      }
+
+      .candle {
+        position: absolute;
+        bottom: 118px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 12px;
+        height: 36px;
+        background: repeating-linear-gradient(45deg, #fff, #fff 5px, var(--gold) 5px, var(--gold) 10px);
+        border-radius: 4px;
+      }
+
+      .flame {
+        position: absolute;
+        top: -22px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 16px;
+        height: 22px;
+        background: radial-gradient(circle at 50% 70%, #fff7b2 10%, #ff9d00 60%, #ff4500 100%);
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        box-shadow: 0 0 18px #ffae00;
+        animation: flicker 0.6s infinite alternate;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .flame.blown {
+        opacity: 0;
+        transform: translateX(-50%) scale(0);
+      }
+
+      @keyframes flicker {
+        from { transform: translateX(-50%) scale(1) rotate(-2deg); }
+        to { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+      }
+
+      /* 3. CALENDAR */
+      .two-col {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 44px;
+        align-items: center;
+      }
+
+      .calendar-box {
+        background: var(--wine);
+        color: #fff;
+        border-radius: 24px;
+        padding: 30px;
+        border: 2px solid var(--gold);
+        box-shadow: 0 20px 45px rgba(74, 18, 27, 0.22);
+      }
+
+      .cal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+      }
+
+      .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        text-align: center;
+        font-size: 0.88rem;
+      }
+
+      .cal-day-label {
+        color: var(--gold-light);
+        font-weight: 700;
+        font-size: 0.75rem;
+      }
+
+      .cal-num {
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+      }
+
+      .cal-num.special {
+        background: var(--gold);
+        color: var(--wine-deep);
+        font-weight: 700;
+        box-shadow: 0 0 0 4px rgba(207, 161, 99, 0.3);
+      }
+
+      /* 4. SCRAPBOOK GALLERY (NO FACE) */
+      .gallery-header {
+        text-align: center;
+        max-width: 650px;
+        margin: 0 auto 48px;
+      }
+
+      .gallery-header h2 {
+        font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+        margin-bottom: 10px;
+      }
+
+      .scrapbook-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+
+      .scrap-card {
+        background: #fff;
+        padding: 12px 12px 26px;
+        border-radius: 8px;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+        color: var(--wine);
+        position: relative;
+        transition: transform 0.35s ease;
+      }
+
+      .scrap-card:nth-child(odd) { transform: rotate(-2deg); }
+      .scrap-card:nth-child(even) { transform: rotate(2deg); }
+      .scrap-card:hover { transform: scale(1.04) rotate(0deg); z-index: 5; }
+
+      .tape {
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 72px;
+        height: 22px;
+        background: rgba(243, 215, 173, 0.78);
+        border-left: 1px dashed rgba(0, 0, 0, 0.15);
+        border-right: 1px dashed rgba(0, 0, 0, 0.15);
+      }
+
+      .scrap-card img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        border-radius: 4px;
+        display: block;
+      }
+
+      .scrap-card p {
+        margin-top: 12px;
+        text-align: center;
+        font-family: "Caveat", cursive;
+        font-size: 1.45rem;
+        font-weight: 700;
+      }
+
+      /* 5. ENVELOPE */
+      .envelope-wrapper {
+        max-width: 740px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .envelope-box {
+        background: #fff;
+        border: 2px solid var(--gold);
+        border-radius: 24px;
+        padding: 36px 28px;
+        box-shadow: 0 20px 50px rgba(74, 18, 27, 0.12);
+        cursor: pointer;
+        transition: all 0.35s ease;
+      }
+
+      .letter-secret {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.7s ease, opacity 0.6s ease, margin-top 0.5s ease;
+        text-align: left;
+        color: var(--text-dark);
+      }
+
+      .envelope-box.open .letter-secret {
+        max-height: 900px;
+        opacity: 1;
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px dashed var(--gold);
+      }
+
+      /* 6. WISHES */
+      .wish-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-bottom: 48px;
+      }
+
+      .wish-item {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(207, 161, 99, 0.35);
+        border-radius: 20px;
+        padding: 26px;
+        backdrop-filter: blur(6px);
+      }
+
+      .wish-item h3 {
+        font-size: 1.6rem;
+        color: var(--gold-light);
+        margin-bottom: 8px;
+      }
+
+      .wish-item p {
+        font-size: 0.94rem;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .reply-box {
+        max-width: 560px;
+        margin: 0 auto;
+        background: #fff;
+        color: var(--wine);
+        padding: 32px;
+        border-radius: 24px;
+        text-align: center;
+      }
+
+      .reply-box textarea {
+        width: 100%;
+        height: 100px;
+        border: 1px solid rgba(74, 18, 27, 0.25);
+        border-radius: 12px;
+        padding: 12px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        margin: 14px 0;
+        resize: none;
+      }
+
+      footer {
+        background: var(--wine-deep);
+        color: rgba(255, 255, 255, 0.72);
+        text-align: center;
+        padding: 28px 16px 86px;
+        font-size: 0.85rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .two-col,
+        .wish-grid {
+          grid-template-columns: 1fr;
+        }
+        .scrapbook-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+        }
+        .floating-mini-polaroid {
+          width: 125px;
+          left: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Layar Pembuka Supaya Lagu Pasti Nyala Saat Diklik -->
+    <div class="intro-overlay" id="introOverlay">
+      <span class="eyebrow">Twenty-First Chapter</span>
+      <h1 class="serif" style="font-size: clamp(2.6rem, 6vw, 4.4rem); margin-bottom: 12px;">
+        Happy 21st Birthday
+      </h1>
+      <p style="max-width: 440px; color: rgba(255,255,255,0.82); margin-bottom: 24px;">
+        Klik tombol di bawah untuk membuka halaman &amp; memutar lagunya.
+      </p>
+      <button class="btn-gold" id="enterBtn">Buka &amp; Putar Lagu ♪</button>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- PEMUTAR LAGU -->
+    <div class="music-player">
+      <button class="vinyl-disc" id="vinylBtn" title="Play / Pause Musik">▶</button>
+      <div class="music-info">
+        <strong>Birthday Track</strong>
+        <span id="songStatus">Siap diputar (lagu.mp3)</span>
+      </div>
+    </div>
+
+    <audio id="bg-music" loop preload="auto">
+      <source src="lagu.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- 1. HERO (NO FACE) -->
+    <section class="hero bg-wine" id="top">
+      <div class="container hero-grid reveal">
+        <div>
+          <div class="badge-pill">✨ Chapter 21 • Aesthetic No-Face</div>
+          <h1>Happy 21st Birthday, <span>Sayang!</span></h1>
+          <p>
+            Hari ini adalah hari tentangmu—tentang hangatnya lilin, bunga segar,
+            dan langkah indah yang membawamu sampai ke titik ini.
+          </p>
+          <div class="hero-btns">
+            <a href="#cake" class="btn-gold">Tiup Lilin Ulang Tahun 🎂</a>
+            <a href="#gallery" class="btn-outline">Lihat Galeri Foto</a>
+          </div>
+        </div>
+
+        <div class="hero-collage">
+          <div class="arch-frame">
+            <img
+              src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=900&q=80"
+              alt="Kue ulang tahun estetik"
+            />
+          </div>
+          <div class="floating-mini-polaroid">
+            <img
+              src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+              alt="Bunga estetik"
+            />
+            <span class="handwriting" style="font-size: 1.25rem;">Soft blooms ✨</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CAKE -->
+    <section class="cake-section bg-cream" id="cake">
+      <div class="container reveal">
+        <div class="cake-card">
+          <span class="eyebrow">Make A Wish</span>
+          <h2 style="font-size: 2.6rem;">Pejamkan Mata &amp; Tiup Lilinnya</h2>
+          <p style="color: var(--text-muted); margin-top: 6px;">
+            Klik kue atau api lilin di bawah ini untuk meniup lilin ke-21!
+          </p>
+
+          <div class="cake-visual" id="cakeTrigger" title="Klik untuk tiup lilin">
+            <div class="candle">
+              <div class="flame" id="candleFlame"></div>
+            </div>
+            <div class="cake-tier-top"></div>
+            <div class="cake-tier-bottom"></div>
+          </div>
+
+          <p id="wishFeedback" class="handwriting" style="font-size: 1.8rem; color: var(--wine);">
+            ✨ Klik lilinnya untuk membuat harapan... ✨
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CALENDAR -->
+    <section class="bg-rose">
+      <div class="container two-col reveal">
+        <div class="calendar-box">
+          <div class="cal-header">
+            <h3 style="font-size: 1.9rem; color: var(--gold-light);">November 2026</h3>
+            <span>Special Date</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <div>
+          <span class="eyebrow">Double 21, Double The Love</span>
+          <h2 style="font-size: 2.7rem; line-height: 1.15; margin-bottom: 16px;">
+            Terima kasih sudah tumbuh menjadi pribadi yang begitu kuat dan hangat.
+          </h2>
+          <p style="color: var(--text-muted); margin-bottom: 14px;">
+            "Happy birthday ya, sayang! Umur 21 mungkin keliatannya angka biasa,
+            tapi aku tahu banyak banget hal yang sudah kamu lewati sampai bisa berdiri
+            hebat seperti sekarang."
+          </p>
+          <p style="color: var(--text-muted);">
+            "Semoga di tahun ini langkahmu selalu dimudahkan, hatimu selalu lapang,
+            dan semua hal baik datang menghampiri satu per satu."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SCRAPBOOK GALLERY (8 FOTO TANPA MUKA) -->
+    <section class="bg-wine" id="gallery">
+      <div class="container reveal">
+        <div class="gallery-header">
+          <span class="eyebrow">Aesthetic Scrapbook</span>
+          <h2>Galeri Kenangan Tanpa Muka</h2>
+          <p style="color: rgba(255, 255, 255, 0.8);">
+            Nuansa kue, bunga, pita, senja, dan secangkir kehangatan.
+          </p>
+        </div>
+
+        <div class="scrapbook-grid">
+          <div class="scrap-card">
+            <div class="tape"></div>
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Cake" />
+            <p>Sweet Twenty-One 🎂</p>
+          </div>
+
+          <div class="scrap-card">
+            <div class="tape"></div>
+            <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=600&q=80" alt="Bouquet" />
+            <p>Fresh Bouquets 🌸</p>
+          </div>
+
+          <div class="scrap-card">
+            <div class="tape"></div>
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80" alt="Hearts" />
+            <p>Warmth &amp; Grace</p>
+          </div>
+
+          <div class="scrap-card">
+            <div class="tape"></div>
+            <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=600&q=80" alt="Gift" />
+            <p>Little Surprises</p>
+          </div>
+
+          <div class="scrap-card">
+            <div class="tape"></div>
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" alt="Sunset Sea" />
+            <p>Golden Horizon</p>
+          </div>
+
+          <div class="scrap-card">
+            <div class="tape"></div>
+            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80" alt="Tea Cup" />
+            <p>Slow Mornings</p>
+          </div>
+
+          <div class="scrap-card">
+            <div class="tape"></div>
+            <img src="https://images.unsplash.com/photo-1501973801540-537f08ccae7b?auto=format&fit=crop&w=600&q=80" alt="Sky Clouds" />
+            <p>Soft Clouds</p>
+          </div>
+
+          <div class="scrap-card">
+            <div class="tape"></div>
+            <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=600&q=80" alt="Candles" />
+            <p>Make A Wish ✨</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ENVELOPE -->
+    <section class="bg-cream">
+      <div class="container envelope-wrapper reveal">
+        <span class="eyebrow">Secret Letter</span>
+        <h2 style="font-size: 2.7rem; margin-bottom: 20px;">Ada Surat Kecil Untukmu</h2>
+
+        <div class="envelope-box" id="envelopeBox">
+          <div style="font-size: 3rem;">💌</div>
+          <h3 style="font-size: 1.7rem; margin-top: 6px;">Klik Amplop Ini untuk Membuka Surat</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            (Sentuh di mana saja pada kotak ini)
+          </p>
+
+          <div class="letter-secret">
+            <p style="margin-bottom: 14px;">
+              <strong>Sayangg,</strong><br />
+              Kamu adalah manusia yang paling dinantikan hadirnya, yang tumbuh menjadi
+              manusia kuat dan tangguh menghadapi dunia. Mungkin hidup pernah memberimu
+              lelah yang diam-diam kamu simpan sendiri—semoga tahun ini segala lelah
+              itu luruh satu per satu dan diganti kebahagiaan berlipat.
+            </p>
+            <p style="margin-bottom: 14px;">
+              <strong>I'm always here:</strong><br />
+              Selama aku di sini, kamu akan selalu punya seseorang yang bangga padamu
+              dalam segala hal yang kamu lakukan. Kapan pun hari terasa berat,
+              jangan dipikul sendirian ya—ingat kamu punya aku sebagai rumahmu pulang.
+            </p>
+            <p class="handwriting" style="font-size: 1.9rem; color: var(--wine); text-align: right;">
+              I love you so much &lt;3
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WISHES -->
+    <section class="bg-wine">
+      <div class="container reveal">
+        <div class="gallery-header">
+          <span class="eyebrow">Prayers &amp; Hopes</span>
+          <h2>Tiga Doa Terbaik di Usia 21</h2>
+        </div>
+
+        <div class="wish-grid">
+          <div class="wish-item">
+            <h3>01. Kesehatan &amp; Tenang</h3>
+            <p>
+              Please rest, please eat properly. Semoga tubuh dan pikiranmu selalu
+              diberi kesehatan serta ketenangan di setiap langkah.
+            </p>
+          </div>
+          <div class="wish-item">
+            <h3>02. Mimpi yang Terwujud</h3>
+            <p>
+              Semua hal baik yang sedang kamu usahakan semoga pelan-pelan tercapai
+              satu per satu dengan hasil terbaik.
+            </p>
+          </div>
+          <div class="wish-item">
+            <h3>03. Dikelilingi Cinta Tulus</h3>
+            <p>
+              Semoga kamu selalu dikelilingi orang-orang yang tulus menyayangimu dan
+              menghargai setiap kehadiranmu.
+            </p>
+          </div>
+        </div>
+
+        <div class="reply-box">
+          <h3 style="font-size: 1.9rem;">Tulis Harapanmu di Sini ✨</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            Tulis harapan ulang tahunmu atau pesan balasan, lalu kirim langsung:
+          </p>
+          <textarea id="wishInput" placeholder="Tulis harapan atau ucapan balasanmu di sini..."></textarea>
+          <button class="btn-gold" id="sendWishBtn" style="width: 100%;">
+            Kirim Harapan ke WhatsApp 💌
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Created with all my love for your 21st birthday ✨
+    </footer>
+
+    <script>
+      const calGrid = document.getElementById("calGrid");
+      ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].forEach((d) => {
+        const el = document.createElement("div");
+        el.className = "cal-day-label";
+        el.textContent = d;
+        calGrid.appendChild(el);
+      });
+      for (let i = 0; i < 6; i++) calGrid.appendChild(document.createElement("div"));
+      for (let d = 1; d <= 30; d++) {
+        const cell = document.createElement("div");
+        cell.className = "cal-num" + (d === 6 ? " special" : "");
+        cell.textContent = d;
+        calGrid.appendChild(cell);
+      }
+
+      const music = document.getElementById("bg-music");
+      const vinylBtn = document.getElementById("vinylBtn");
+      const songStatus = document.getElementById("songStatus");
+      const introOverlay = document.getElementById("introOverlay");
+      const enterBtn = document.getElementById("enterBtn");
+
+      function updateMusicUI() {
+        if (!music.paused) {
+          vinylBtn.textContent = "❚❚";
+          vinylBtn.classList.add("spinning");
+          songStatus.textContent = "Sedang memutar lagu.mp3";
+        } else {
+          vinylBtn.textContent = "▶";
+          vinylBtn.classList.remove("spinning");
+          songStatus.textContent = "Dijeda (klik ▶)";
+        }
+      }
+
+      enterBtn.addEventListener("click", () => {
+        introOverlay.classList.add("hidden");
+        music.play().then(updateMusicUI).catch(() => {
+          songStatus.textContent = "File lagu.mp3 belum ditemukan";
+        });
+      });
+
+      music.addEventListener("error", () => {
+        songStatus.textContent = "Cek file lagu.mp3 di folder";
+      });
+
+      vinylBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (music.paused) {
+          music.play().then(updateMusicUI).catch(() => {
+            songStatus.textContent = "Cek file lagu.mp3 di folder";
+          });
+        } else {
+          music.pause();
+          updateMusicUI();
+        }
+      });
+
+      const cakeTrigger = document.getElementById("cakeTrigger");
+      const candleFlame = document.getElementById("candleFlame");
+      const wishFeedback = document.getElementById("wishFeedback");
+      let blownOut = false;
+
+      cakeTrigger.addEventListener("click", () => {
+        blownOut = !blownOut;
+        if (blownOut) {
+          candleFlame.classList.add("blown");
+          wishFeedback.textContent = "🎉 Yeay! Semoga semua harapanmu terkabul di usia 21! 🎉";
+          launchConfetti();
+        } else {
+          candleFlame.classList.remove("blown");
+          wishFeedback.textContent = "✨ Lilin menyala lagi! Klik untuk tiup ✨";
+        }
+      });
+
+      const envelopeBox = document.getElementById("envelopeBox");
+      envelopeBox.addEventListener("click", () => {
+        envelopeBox.classList.toggle("open");
+      });
+
+      document.getElementById("sendWishBtn").addEventListener("click", () => {
+        const text = document.getElementById("wishInput").value.trim();
+        const msg = text
+          ? `Makasih website ulang tahunnya! Ini harapanku di usia 21:\n\n"${text}" ❤️`
+          : "Makasih banyak website ulang tahun ke-21 nya, suka banget! ❤️";
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+      });
+
+      window.addEventListener("scroll", () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        document.getElementById("scrollProgress").style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
+      });
+
+      const obs = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+
+      function launchConfetti() {
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const colors = ["#cfa163", "#f3d7ad", "#ff758f", "#ffffff", "#e07a38"];
+        const pieces = Array.from({ length: 110 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 200,
+          w: 8 + Math.random() * 6,
+          h: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 3 + Math.random() * 4,
+          vx: -2 + Math.random() * 4,
+          rot: Math.random() * 360
+        }));
+
+        let frame = 0;
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += 4;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          frame++;
+          if (frame < 160) requestAnimationFrame(draw);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        draw();
+      }
+    </script>
+  </body>
+</html>
